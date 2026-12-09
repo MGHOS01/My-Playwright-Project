@@ -5,9 +5,9 @@ Feature: Dynamic Pagination Table, As a user
 
   # --------------------------------------------------
   # 1. INITIAL TABLE VALIDATION
-  # --------------------------------------------------
+  # ------------------------------------------------
 
-  @SmokeTest @Pagination1
+  @Pagination1 @SmokeTest
   Scenario: Verify dynamic pagination table loads successfully
     Given user navigates to the dynamic pagination table
     Then the page title should be Dynamic Pagination Table
@@ -17,61 +17,61 @@ Feature: Dynamic Pagination Table, As a user
     And the search field should be visible
 
 
-  @Pagination
+  @Pagination2
   Scenario: Verify default pagination state
     Given user navigates to the dynamic pagination table
-    Then page number "1" should be selected by default
-    And the table should display records from "1" to "5" of "50"
+    Then page number "rowNumber" should be selected by default
+    And the table should display records text "text" properly
 
 
   # --------------------------------------------------
   # 2. PAGE NAVIGATION
   # --------------------------------------------------
 
-  @Pagination
+  @Pagination3
   Scenario: Navigate to the next page
     Given user navigates to the dynamic pagination table
-    When user clicks on the Next button
-    Then page number "2" should be selected
-    And the table should display records from "6" to "10" of "50"
+    When user clicks on "Next"
+    Then page number "rowNumber" should be selected by default
+    And the table should display records text "text" properly
 
 
   @Pagination
   Scenario: Navigate to a specific page
     Given user navigates to the dynamic pagination table
-    When user clicks on page number "4"
+    When user clicks on "4"
     Then page number "4" should be selected
-    And the table should display records from "16" to "20" of "50"
+    And the table should display records text "text" properly
 
 
   @Pagination
   Scenario: Navigate to the last page
     Given user navigates to the dynamic pagination table
-    When user clicks on page number "10"
+    When user clicks on "10"
     Then page number "10" should be selected
-    And the table should display records from "46" to "50" of "50"
+    And the table should display records text "text" properly
 
 
   @Pagination
   Scenario: Navigate to the previous page
     Given user navigates to the dynamic pagination table
-    When user clicks on page number "4"
-    And user clicks on the Previous button
+    When user clicks on "4"
+    And user clicks on "Previous"
     Then page number "3" should be selected
-    And the table should display records from "11" to "15" of "50"
+    And the table should display records text "text" properly
 
 
   @Pagination @Boundary
   Scenario: Verify Previous button is disabled on first page
     Given user navigates to the dynamic pagination table
-    Then the Previous button should be disabled
+    Then the "button" button should be disabled
 
 
   @Pagination @Boundary
   Scenario: Verify Next button is disabled on last page
     Given user navigates to the dynamic pagination table
-    When user clicks on page number "10"
-    Then the Next button should be disabled
+    When user clicks on "10"
+    Then the "button" button should be disabled
 
 
   # --------------------------------------------------

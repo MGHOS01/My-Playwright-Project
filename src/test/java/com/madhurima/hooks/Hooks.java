@@ -9,6 +9,7 @@ import io.cucumber.java.Before;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 
+import java.io.IOException;
 import java.util.Map;
 
 public class Hooks {
@@ -44,8 +45,7 @@ public class Hooks {
         playwrightFactory.closeBrowser();
     }
     @AfterStep
-    public void takeScreenshot(Scenario scenario)
-    {
+    public void takeScreenshot(Scenario scenario) throws IOException {
 
         playwrightFactory.takeScreenshotAfterEveryStep(scenario);
 

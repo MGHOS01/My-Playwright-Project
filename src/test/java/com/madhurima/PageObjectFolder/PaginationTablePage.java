@@ -9,7 +9,7 @@ import org.testng.asserts.*;
 
 public class PaginationTablePage
 {
-    private Page page;
+    private final Page page;
 
     public PaginationTablePage(Page page)
     {
@@ -65,6 +65,23 @@ public class PaginationTablePage
     {
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search pagination table")).isVisible();
 
+    }
+
+    public void defaultField(String dataValue)
+    {
+       String color= page.getByTestId("pag-btn-"+dataValue).evaluate("el => getComputedStyle(el).backgroundColor")
+            .toString();
+
+        System.out.println("color is"+color);
+    }
+    public void displayDeafult(String text)
+    {
+        //page.getByText(text).isVisible();
+        Assert.assertEquals(page.locator("input[placeholder='Search…']~span").innerText(),text);
+    }
+    public void clickButton(String button1)
+    {
+        page.locator("//*[contains(@aria-label,'" + button1 + "')]").click();
     }
 
 }

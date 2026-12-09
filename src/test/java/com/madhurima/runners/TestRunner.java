@@ -22,7 +22,7 @@ import org.testng.annotations.DataProvider;
 
         monochrome = true,
 
-        tags = "@LoginTest or @RegisterTest"
+        tags = "@Pagination3"
 )
 
 public class TestRunner extends AbstractTestNGCucumberTests {

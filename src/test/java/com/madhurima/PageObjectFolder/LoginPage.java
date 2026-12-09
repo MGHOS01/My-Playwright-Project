@@ -4,12 +4,13 @@ package com.madhurima.PageObjectFolder;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
+import io.cucumber.java.it.Data;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 
 public class LoginPage {
-   private Page page;
+   private final Page page;
    Locator locator;
    //private Locator loginButton;
 
@@ -29,6 +30,8 @@ public class LoginPage {
                  Page.GetByRoleOptions().setName("Password")).fill(Data);
       }
    }
+
+
 
 
    public void check() {
