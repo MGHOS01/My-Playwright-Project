@@ -103,17 +103,16 @@ public class DynamicTablePage {
       {
          Locator row = rows.nth(i);
          String salary = row.locator("td").nth(3).innerText();
+         int salaryModified = Integer.parseInt(salary.replace("$", "").replace(",", ""));
+         if (salaryModified > 90000) {
+            String name = row.locator("td").nth(1).innerText();
 
 //         List<Locator> rows = page.locator("//tr[@data-row-id]").all();
 //         for (Locator row : rows) {
 
-//            String id = row.locator("[data-col='id']").innerText();
-         int salaryModified = Integer.parseInt(salary.replace("$", "").replace(",", ""));
-         if (salaryModified > 90000) {
-            String name = row.locator("td").nth(1).innerText();
-//            Locator row = page.locator("#dynamic-table tr")
-//                    .filter(new Locator.FilterOptions()
-//                            .setHasText("$95,000"));
+//            String name = row.locator("[data-col='name']").innerText();
+
+    Locator row1 = page.locator("#dynamic-table tr").filter(new Locator.FilterOptions().setHasText("$95,000"));
 
             // String productId = row.locator("td").nth(1).innerText();
 

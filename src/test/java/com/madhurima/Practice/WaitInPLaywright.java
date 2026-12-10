@@ -1,6 +1,5 @@
-package com.madhurima.PageObjectFolder;
+package com.madhurima.Practice;
 
-import com.madhurima.factory.PlaywrightFactory;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
@@ -31,6 +30,8 @@ public class WaitInPLaywright
         Locator locator=page.getByText(" I'm visible!");
         // waitfor//
         locator.waitFor( new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+
+        locator.filter(new Locator.FilterOptions().setHasText("k"));
 
         page.close();
         browser.close();
